@@ -1,15 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-// Feature imports
-import '../features/splash/presentation/pages/splash_page.dart';
-import '../features/auth/presentation/pages/login_page.dart';
-import '../features/auth/presentation/pages/register_page.dart';
-import '../features/auth/presentation/pages/forgot_password_page.dart';
-import '../features/home/presentation/pages/home_page.dart';
-import '../features/profile/presentation/pages/profile_page.dart';
-import '../features/settings/presentation/pages/settings_page.dart';
-import '../features/dev/presentation/pages/dev_page.dart';
+// App pages - all routes in one place
+import '../app/pages/pages.dart';
 
 part 'routes.g.dart';
 
@@ -144,7 +137,7 @@ class DevThemeRoute extends GoRouteData with $DevThemeRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(body: Center(child: Text('Theme Showcase')));
+    return const DevThemePage();
   }
 }
 
@@ -153,7 +146,7 @@ class DevComponentsRoute extends GoRouteData with $DevComponentsRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(body: Center(child: Text('Components Showcase')));
+    return const DevComponentsPage();
   }
 }
 
@@ -162,7 +155,7 @@ class DevNetworkRoute extends GoRouteData with $DevNetworkRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(body: Center(child: Text('Network Test')));
+    return const DevNetworkPage();
   }
 }
 
@@ -171,7 +164,7 @@ class DevStorageRoute extends GoRouteData with $DevStorageRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(body: Center(child: Text('Storage Test')));
+    return const DevStoragePage();
   }
 }
 

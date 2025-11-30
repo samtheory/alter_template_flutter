@@ -29,7 +29,7 @@ A production-ready Flutter template following Domain-Driven Design (DDD) archite
 
 ### Local Storage
 
-- **Isar** - Fast NoSQL database
+- **Hive CE** - Fast NoSQL database
 - **Flutter Secure Storage** - Encrypted storage for tokens
 
 ### UI/UX
@@ -56,7 +56,14 @@ A production-ready Flutter template following Domain-Driven Design (DDD) archite
 lib/
 ├── main.dart                 # App entry point
 ├── app/
-│   └── app.dart              # Main app widget
+│   ├── app.dart              # Main app widget
+│   └── pages/                # 🆕 All routable pages in one place!
+│       ├── splash/           # Route: /
+│       ├── auth/             # Routes: /login, /register, /forgot-password
+│       ├── home/             # Route: /home
+│       ├── profile/          # Route: /profile
+│       ├── settings/         # Route: /settings
+│       └── dev/              # Routes: /dev, /dev/theme, etc.
 ├── core/
 │   ├── config/               # App configuration
 │   │   ├── app_config.dart   # Runtime configuration
@@ -404,7 +411,7 @@ dart run build_runner watch --delete-conflicting-outputs
 | go_router | ^17.0.0 | Navigation |
 | dio | ^5.9.0 | HTTP client |
 | retrofit | ^4.9.1 | API client |
-| isar | ^3.1.0+1 | Local database |
+| hive_ce | ^2.10.1 | Local database |
 | freezed | ^3.2.3 | Data classes |
 | flex_color_scheme | ^8.4.0 | Theming |
 | fpdart | ^1.2.0 | Functional programming |
