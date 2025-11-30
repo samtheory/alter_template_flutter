@@ -3,9 +3,9 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../constants/storage_keys.dart';
 
 /// Secure storage service for tokens and sensitive data
-/// 
+///
 /// Uses flutter_secure_storage for encrypted storage.
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // Save tokens
@@ -13,10 +13,10 @@ import '../constants/storage_keys.dart';
 ///   accessToken: 'access_token',
 ///   refreshToken: 'refresh_token',
 /// );
-/// 
+///
 /// // Get access token
 /// final token = await StorageService.getAccessToken();
-/// 
+///
 /// // Clear tokens on logout
 /// await StorageService.clearTokens();
 /// ```
@@ -28,12 +28,8 @@ class StorageService {
   /// Get storage instance
   static FlutterSecureStorage get _instance {
     _storage ??= const FlutterSecureStorage(
-      aOptions: AndroidOptions(
-        encryptedSharedPreferences: true,
-      ),
-      iOptions: IOSOptions(
-        accessibility: KeychainAccessibility.first_unlock_this_device,
-      ),
+      aOptions: AndroidOptions(encryptedSharedPreferences: true),
+      iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device),
     );
     return _storage!;
   }
@@ -41,20 +37,11 @@ class StorageService {
   // ==================== Token Management ====================
 
   /// Save access and refresh tokens
-  static Future<void> saveTokens({
-    required String accessToken,
-    String? refreshToken,
-  }) async {
-    await _instance.write(
-      key: StorageKeys.accessToken,
-      value: accessToken,
-    );
-    
+  static Future<void> saveTokens({required String accessToken, String? refreshToken}) async {
+    await _instance.write(key: StorageKeys.accessToken, value: accessToken);
+
     if (refreshToken != null) {
-      await _instance.write(
-        key: StorageKeys.refreshToken,
-        value: refreshToken,
-      );
+      await _instance.write(key: StorageKeys.refreshToken, value: refreshToken);
     }
   }
 
@@ -111,10 +98,7 @@ class StorageService {
   // ==================== Generic Methods ====================
 
   /// Write a value
-  static Future<void> write({
-    required String key,
-    required String value,
-  }) async {
+  static Future<void> write({required String key, required String value}) async {
     await _instance.write(key: key, value: value);
   }
 

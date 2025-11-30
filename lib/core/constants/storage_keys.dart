@@ -1,5 +1,5 @@
 /// Storage keys
-/// 
+///
 /// Contains all keys used for local storage operations.
 /// Centralized here to prevent typos and ensure consistency.
 class StorageKeys {

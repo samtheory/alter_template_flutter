@@ -8,7 +8,7 @@ import '../../../../core/logging/app_logger.dart';
 import '../../../../router/routes.dart';
 
 /// Developer tools page
-/// 
+///
 /// Only visible in debug mode. Provides tools for testing and debugging.
 class DevPage extends StatelessWidget {
   const DevPage({super.key});
@@ -17,17 +17,11 @@ class DevPage extends StatelessWidget {
   Widget build(BuildContext context) {
     // Only show in debug mode
     if (!kDebugMode) {
-      return const Scaffold(
-        body: Center(
-          child: Text('Dev tools are only available in debug mode'),
-        ),
-      );
+      return const Scaffold(body: Center(child: Text('Dev tools are only available in debug mode')));
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Developer Tools'),
-      ),
+      appBar: AppBar(title: const Text('Developer Tools')),
       body: ListView(
         children: [
           _DevSection(
@@ -73,40 +67,28 @@ class DevPage extends StatelessWidget {
                 icon: Icons.check_circle_outline,
                 title: 'Show Success Toast',
                 onTap: () {
-                  OverlayService.showSuccess(
-                    'Operation completed successfully!',
-                    title: 'Success',
-                  );
+                  OverlayService.showSuccess('Operation completed successfully!', title: 'Success');
                 },
               ),
               _DevItem(
                 icon: Icons.error_outline,
                 title: 'Show Error Toast',
                 onTap: () {
-                  OverlayService.showError(
-                    'Something went wrong. Please try again.',
-                    title: 'Error',
-                  );
+                  OverlayService.showError('Something went wrong. Please try again.', title: 'Error');
                 },
               ),
               _DevItem(
                 icon: Icons.warning_amber_outlined,
                 title: 'Show Warning Toast',
                 onTap: () {
-                  OverlayService.showWarning(
-                    'Please check your input.',
-                    title: 'Warning',
-                  );
+                  OverlayService.showWarning('Please check your input.', title: 'Warning');
                 },
               ),
               _DevItem(
                 icon: Icons.info_outline,
                 title: 'Show Info Toast',
                 onTap: () {
-                  OverlayService.showInfo(
-                    'New update available.',
-                    title: 'Info',
-                  );
+                  OverlayService.showInfo('New update available.', title: 'Info');
                 },
               ),
               _DevItem(
@@ -134,10 +116,7 @@ class DevPage extends StatelessWidget {
                         children: [
                           const Text('Bottom Sheet Content'),
                           const SizedBox(height: 16),
-                          FilledButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Close'),
-                          ),
+                          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
                         ],
                       ),
                     ),
@@ -164,11 +143,7 @@ class DevPage extends StatelessWidget {
                 title: 'Log Debug',
                 onTap: () => AppLogger.debug('This is a debug message'),
               ),
-              _DevItem(
-                icon: Icons.info,
-                title: 'Log Info',
-                onTap: () => AppLogger.info('This is an info message'),
-              ),
+              _DevItem(icon: Icons.info, title: 'Log Info', onTap: () => AppLogger.info('This is an info message')),
               _DevItem(
                 icon: Icons.warning,
                 title: 'Log Warning',
@@ -177,10 +152,7 @@ class DevPage extends StatelessWidget {
               _DevItem(
                 icon: Icons.error,
                 title: 'Log Error',
-                onTap: () => AppLogger.error(
-                  'This is an error message',
-                  error: Exception('Test exception'),
-                ),
+                onTap: () => AppLogger.error('This is an error message', error: Exception('Test exception')),
               ),
             ],
           ),
@@ -210,12 +182,7 @@ class DevPage extends StatelessWidget {
                             Text(refreshToken ?? 'Not set'),
                           ],
                         ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: const Text('Close'),
-                          ),
-                        ],
+                        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close'))],
                       ),
                     );
                   }
@@ -247,10 +214,7 @@ class _DevSection extends StatelessWidget {
   final String title;
   final List<_DevItem> items;
 
-  const _DevSection({
-    required this.title,
-    required this.items,
-  });
+  const _DevSection({required this.title, required this.items});
 
   @override
   Widget build(BuildContext context) {
@@ -261,19 +225,20 @@ class _DevSection extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Text(
             title,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold),
           ),
         ),
-        ...items.map((item) => ListTile(
-              leading: Icon(item.icon),
-              title: Text(item.title),
-              subtitle: item.subtitle != null ? Text(item.subtitle!) : null,
-              trailing: const Icon(Icons.chevron_right),
-              onTap: item.onTap,
-            )),
+        ...items.map(
+          (item) => ListTile(
+            leading: Icon(item.icon),
+            title: Text(item.title),
+            subtitle: item.subtitle != null ? Text(item.subtitle!) : null,
+            trailing: const Icon(Icons.chevron_right),
+            onTap: item.onTap,
+          ),
+        ),
         const Divider(),
       ],
     );
@@ -286,10 +251,5 @@ class _DevItem {
   final String? subtitle;
   final VoidCallback onTap;
 
-  const _DevItem({
-    required this.icon,
-    required this.title,
-    this.subtitle,
-    required this.onTap,
-  });
+  const _DevItem({required this.icon, required this.title, this.subtitle, required this.onTap});
 }

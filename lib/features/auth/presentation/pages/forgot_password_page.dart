@@ -38,9 +38,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       setState(() => _emailSent = true);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to send reset email: $e')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to send reset email: $e')));
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -51,9 +49,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Forgot Password'),
-      ),
+      appBar: AppBar(title: const Text('Forgot Password')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -70,26 +66,18 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 48),
-          
-          Icon(
-            Icons.lock_reset_outlined,
-            size: 80,
-            color: Theme.of(context).colorScheme.primary,
-          ),
+
+          Icon(Icons.lock_reset_outlined, size: 80, color: Theme.of(context).colorScheme.primary),
           const SizedBox(height: 24),
 
-          Text(
-            'Reset Password',
-            style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
-          ),
+          Text('Reset Password', style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
           const SizedBox(height: 8),
 
           Text(
             'Enter your email address and we will send you a link to reset your password.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 32),
@@ -113,11 +101,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           FilledButton(
             onPressed: _isLoading ? null : _resetPassword,
             child: _isLoading
-                ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
+                ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Text('Send Reset Link'),
           ),
         ],
@@ -129,34 +113,23 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
     return Column(
       children: [
         const SizedBox(height: 48),
-        
-        Icon(
-          Icons.mark_email_read_outlined,
-          size: 80,
-          color: Theme.of(context).colorScheme.primary,
-        ),
+
+        Icon(Icons.mark_email_read_outlined, size: 80, color: Theme.of(context).colorScheme.primary),
         const SizedBox(height: 24),
 
-        Text(
-          'Email Sent!',
-          style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
-        ),
+        Text('Email Sent!', style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
         const SizedBox(height: 8),
 
         Text(
           'We have sent a password reset link to:\n${_emailController.text}',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 32),
 
-        FilledButton(
-          onPressed: () => context.pop(),
-          child: const Text('Back to Login'),
-        ),
+        FilledButton(onPressed: () => context.pop(), child: const Text('Back to Login')),
         const SizedBox(height: 16),
 
         TextButton(

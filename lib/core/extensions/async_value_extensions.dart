@@ -15,10 +15,7 @@ extension AsyncValueExtension<T> on AsyncValue<T> {
     return when(
       data: data,
       loading: loading ?? () => const Center(child: CircularProgressIndicator()),
-      error: error ??
-          (err, stack) => Center(
-                child: Text('Error: $err'),
-              ),
+      error: error ?? (err, stack) => Center(child: Text('Error: $err')),
       skipLoadingOnReload: skipLoadingOnReload,
       skipLoadingOnRefresh: skipLoadingOnRefresh,
       skipError: skipError,
@@ -37,10 +34,7 @@ extension AsyncValueExtension<T> on AsyncValue<T> {
     return when(
       data: data,
       loading: () => shimmer,
-      error: error ??
-          (err, stack) => Center(
-                child: Text('Error: $err'),
-              ),
+      error: error ?? (err, stack) => Center(child: Text('Error: $err')),
       skipLoadingOnReload: skipLoadingOnReload,
       skipLoadingOnRefresh: skipLoadingOnRefresh,
       skipError: skipError,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 /// Responsive utility functions and widgets
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // Get responsive value
@@ -12,7 +12,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 ///   tablet: 24,
 ///   desktop: 32,
 /// );
-/// 
+///
 /// // Responsive widget
 /// ResponsiveUtils.builder(
 ///   context,
@@ -25,13 +25,7 @@ class ResponsiveUtils {
   ResponsiveUtils._();
 
   /// Get responsive value based on breakpoint
-  static T value<T>(
-    BuildContext context, {
-    required T mobile,
-    T? tablet,
-    T? desktop,
-    T? fourK,
-  }) {
+  static T value<T>(BuildContext context, {required T mobile, T? tablet, T? desktop, T? fourK}) {
     final breakpoints = ResponsiveBreakpoints.of(context);
 
     if (breakpoints.largerThan(DESKTOP)) {
@@ -54,22 +48,11 @@ class ResponsiveUtils {
     Widget? desktop,
     Widget? fourK,
   }) {
-    return value<Widget>(
-      context,
-      mobile: mobile,
-      tablet: tablet,
-      desktop: desktop,
-      fourK: fourK,
-    );
+    return value<Widget>(context, mobile: mobile, tablet: tablet, desktop: desktop, fourK: fourK);
   }
 
   /// Get responsive padding
-  static EdgeInsets padding(
-    BuildContext context, {
-    double mobile = 16,
-    double? tablet,
-    double? desktop,
-  }) {
+  static EdgeInsets padding(BuildContext context, {double mobile = 16, double? tablet, double? desktop}) {
     final value = ResponsiveUtils.value<double>(
       context,
       mobile: mobile,
@@ -80,12 +63,7 @@ class ResponsiveUtils {
   }
 
   /// Get responsive horizontal padding
-  static EdgeInsets horizontalPadding(
-    BuildContext context, {
-    double mobile = 16,
-    double? tablet,
-    double? desktop,
-  }) {
+  static EdgeInsets horizontalPadding(BuildContext context, {double mobile = 16, double? tablet, double? desktop}) {
     final value = ResponsiveUtils.value<double>(
       context,
       mobile: mobile,
@@ -96,12 +74,7 @@ class ResponsiveUtils {
   }
 
   /// Get responsive spacing
-  static double spacing(
-    BuildContext context, {
-    double mobile = 16,
-    double? tablet,
-    double? desktop,
-  }) {
+  static double spacing(BuildContext context, {double mobile = 16, double? tablet, double? desktop}) {
     return ResponsiveUtils.value<double>(
       context,
       mobile: mobile,
@@ -111,12 +84,7 @@ class ResponsiveUtils {
   }
 
   /// Get responsive font size
-  static double fontSize(
-    BuildContext context, {
-    required double mobile,
-    double? tablet,
-    double? desktop,
-  }) {
+  static double fontSize(BuildContext context, {required double mobile, double? tablet, double? desktop}) {
     return ResponsiveUtils.value<double>(
       context,
       mobile: mobile,
@@ -126,20 +94,8 @@ class ResponsiveUtils {
   }
 
   /// Get responsive grid column count
-  static int gridColumns(
-    BuildContext context, {
-    int mobile = 1,
-    int tablet = 2,
-    int desktop = 3,
-    int fourK = 4,
-  }) {
-    return ResponsiveUtils.value<int>(
-      context,
-      mobile: mobile,
-      tablet: tablet,
-      desktop: desktop,
-      fourK: fourK,
-    );
+  static int gridColumns(BuildContext context, {int mobile = 1, int tablet = 2, int desktop = 3, int fourK = 4}) {
+    return ResponsiveUtils.value<int>(context, mobile: mobile, tablet: tablet, desktop: desktop, fourK: fourK);
   }
 
   /// Get max content width for centered layouts
@@ -150,13 +106,7 @@ class ResponsiveUtils {
     double desktop = 1200,
     double fourK = 1400,
   }) {
-    return ResponsiveUtils.value<double>(
-      context,
-      mobile: mobile,
-      tablet: tablet,
-      desktop: desktop,
-      fourK: fourK,
-    );
+    return ResponsiveUtils.value<double>(context, mobile: mobile, tablet: tablet, desktop: desktop, fourK: fourK);
   }
 
   /// Check if current device is mobile
@@ -190,19 +140,13 @@ class ResponsiveConstraints extends StatelessWidget {
   final Widget child;
   final double? maxWidth;
 
-  const ResponsiveConstraints({
-    super.key,
-    required this.child,
-    this.maxWidth,
-  });
+  const ResponsiveConstraints({super.key, required this.child, this.maxWidth});
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: maxWidth ?? ResponsiveUtils.maxContentWidth(context),
-        ),
+        constraints: BoxConstraints(maxWidth: maxWidth ?? ResponsiveUtils.maxContentWidth(context)),
         child: child,
       ),
     );
@@ -216,13 +160,7 @@ class ResponsiveGrid extends StatelessWidget {
   final double runSpacing;
   final int? columns;
 
-  const ResponsiveGrid({
-    super.key,
-    required this.children,
-    this.spacing = 16,
-    this.runSpacing = 16,
-    this.columns,
-  });
+  const ResponsiveGrid({super.key, required this.children, this.spacing = 16, this.runSpacing = 16, this.columns});
 
   @override
   Widget build(BuildContext context) {

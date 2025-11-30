@@ -7,9 +7,9 @@ import '../logging/app_logger.dart';
 import '../database/database_service.dart';
 
 /// App initializer
-/// 
+///
 /// Handles all app initialization tasks before runApp().
-/// 
+///
 /// ## Usage
 /// ```dart
 /// void main() async {
@@ -31,10 +31,7 @@ class AppInitializer {
 
     try {
       // Set preferred orientations
-      await SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-        DeviceOrientation.portraitDown,
-      ]);
+      await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
       // Set system UI overlay style
       SystemChrome.setSystemUIOverlayStyle(
@@ -54,11 +51,7 @@ class AppInitializer {
 
       AppLogger.info('App initialization completed successfully');
     } catch (e, stackTrace) {
-      AppLogger.fatal(
-        'App initialization failed',
-        error: e,
-        stackTrace: stackTrace,
-      );
+      AppLogger.fatal('App initialization failed', error: e, stackTrace: stackTrace);
       rethrow;
     }
   }
@@ -77,7 +70,7 @@ class AppInitializer {
   /// Initialize for testing
   static Future<void> initForTest() async {
     WidgetsFlutterBinding.ensureInitialized();
-    
+
     configureDependencies(InjectableEnvironment.test);
   }
 }

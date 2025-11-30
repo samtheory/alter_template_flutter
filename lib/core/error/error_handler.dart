@@ -6,16 +6,16 @@ import 'exceptions.dart';
 import 'failures.dart';
 
 /// Centralized error handler
-/// 
+///
 /// This class provides methods to handle errors and convert
 /// exceptions to failures for functional error handling.
-/// 
+///
 /// ## Usage
 /// ```dart
 /// final result = await ErrorHandler.handleAsync(() async {
 ///   return await apiClient.fetchData();
 /// });
-/// 
+///
 /// result.fold(
 ///   (failure) => showError(failure.message),
 ///   (data) => showData(data),
@@ -25,9 +25,7 @@ class ErrorHandler {
   ErrorHandler._();
 
   /// Handle async operations and return `Either<Failure, T>`
-  static Future<Either<Failure, T>> handleAsync<T>(
-    Future<T> Function() operation,
-  ) async {
+  static Future<Either<Failure, T>> handleAsync<T>(Future<T> Function() operation) async {
     try {
       final result = await operation();
       return Right(result);
@@ -64,11 +62,7 @@ class ErrorHandler {
 
   /// Convert DioException to Failure
   static Failure _handleDioError(DioException error) {
-    AppLogger.error(
-      'DioException',
-      error: error,
-      stackTrace: error.stackTrace,
-    );
+    AppLogger.error('DioException', error: error, stackTrace: error.stackTrace);
 
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
@@ -83,11 +77,9 @@ class ErrorHandler {
         final statusCode = error.response?.statusCode;
         final responseData = error.response?.data;
         String message = 'Server error';
-        
+
         if (responseData is Map<String, dynamic>) {
-          message = responseData['message'] as String? ?? 
-                    responseData['error'] as String? ??
-                    'Server error';
+          message = responseData['message'] as String? ?? responseData['error'] as String? ?? 'Server error';
         }
 
         if (statusCode != null) {
@@ -105,10 +97,7 @@ class ErrorHandler {
         if (error.error.toString().contains('SocketException')) {
           return const NetworkFailure(message: 'No internet connection');
         }
-        return UnknownFailure(
-          message: error.message ?? 'Unknown error occurred',
-          data: error,
-        );
+        return UnknownFailure(message: error.message ?? 'Unknown error occurred', data: error);
     }
   }
 

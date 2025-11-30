@@ -6,11 +6,11 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
 import '../logging/app_logger.dart';
 
 /// Connectivity service for monitoring network status
-/// 
+///
 /// ## Usage
 /// ```dart
 /// final service = ConnectivityService();
-/// 
+///
 /// // Listen to changes
 /// service.onStatusChange.listen((hasInternet) {
 ///   if (hasInternet) {
@@ -19,10 +19,10 @@ import '../logging/app_logger.dart';
 ///     print('No internet connection');
 ///   }
 /// });
-/// 
+///
 /// // Check current status
 /// final isConnected = await service.hasInternetAccess;
-/// 
+///
 /// // Get connection type
 /// final type = await service.connectionType;
 /// ```
@@ -36,11 +36,9 @@ class ConnectivityService {
 
   bool _lastKnownStatus = true;
 
-  ConnectivityService({
-    Connectivity? connectivity,
-    InternetConnection? internetConnection,
-  })  : _connectivity = connectivity ?? Connectivity(),
-        _internetConnection = internetConnection ?? InternetConnection();
+  ConnectivityService({Connectivity? connectivity, InternetConnection? internetConnection})
+    : _connectivity = connectivity ?? Connectivity(),
+      _internetConnection = internetConnection ?? InternetConnection();
 
   /// Stream of internet connectivity status changes
   Stream<bool> get onStatusChange {
@@ -62,7 +60,7 @@ class ConnectivityService {
   /// Get current connection type
   Future<ConnectionType> get connectionType async {
     final result = await _connectivity.checkConnectivity();
-    
+
     if (result.contains(ConnectivityResult.wifi)) {
       return ConnectionType.wifi;
     } else if (result.contains(ConnectivityResult.mobile)) {
@@ -93,21 +91,17 @@ class ConnectivityService {
   /// Start listening to connectivity changes
   void _startListening() {
     // Listen to connectivity changes
-    _connectivitySubscription ??= _connectivity.onConnectivityChanged.listen(
-      (results) async {
-        // When connectivity changes, check internet access
-        final hasInternet = await hasInternetAccess;
-        _updateStatus(hasInternet);
-      },
-    );
+    _connectivitySubscription ??= _connectivity.onConnectivityChanged.listen((results) async {
+      // When connectivity changes, check internet access
+      final hasInternet = await hasInternetAccess;
+      _updateStatus(hasInternet);
+    });
 
     // Listen to internet status changes
-    _internetSubscription ??= _internetConnection.onStatusChange.listen(
-      (status) {
-        final hasInternet = status == InternetStatus.connected;
-        _updateStatus(hasInternet);
-      },
-    );
+    _internetSubscription ??= _internetConnection.onStatusChange.listen((status) {
+      final hasInternet = status == InternetStatus.connected;
+      _updateStatus(hasInternet);
+    });
   }
 
   /// Update and broadcast status if changed
@@ -115,7 +109,7 @@ class ConnectivityService {
     if (hasInternet != _lastKnownStatus) {
       _lastKnownStatus = hasInternet;
       _statusController?.add(hasInternet);
-      
+
       if (hasInternet) {
         AppLogger.info('Internet connection restored');
       } else {
@@ -136,11 +130,4 @@ class ConnectivityService {
 }
 
 /// Connection type enum
-enum ConnectionType {
-  wifi,
-  mobile,
-  ethernet,
-  vpn,
-  bluetooth,
-  none,
-}
+enum ConnectionType { wifi, mobile, ethernet, vpn, bluetooth, none }

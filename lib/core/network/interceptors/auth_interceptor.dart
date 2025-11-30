@@ -5,12 +5,12 @@ import '../../services/storage_service.dart';
 import '../../constants/api_constants.dart';
 
 /// Authentication interceptor for Dio
-/// 
+///
 /// Handles:
 /// - Adding bearer token to requests
 /// - Token refresh on 401 errors
 /// - Logout on refresh token failure
-/// 
+///
 /// ## Token Refresh Flow
 /// 1. Request fails with 401
 /// 2. Get refresh token from storage
@@ -29,10 +29,7 @@ class AuthInterceptor extends Interceptor {
   AuthInterceptor(this._dio);
 
   @override
-  void onRequest(
-    RequestOptions options,
-    RequestInterceptorHandler handler,
-  ) async {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     // Skip auth for public endpoints
     if (_isPublicEndpoint(options.path)) {
       return handler.next(options);
@@ -41,8 +38,7 @@ class AuthInterceptor extends Interceptor {
     // Add auth token if available
     final token = await StorageService.getAccessToken();
     if (token != null && token.isNotEmpty) {
-      options.headers[ApiConstants.authorization] = 
-          '${ApiConstants.bearer} $token';
+      options.headers[ApiConstants.authorization] = '${ApiConstants.bearer} $token';
     }
 
     handler.next(options);
@@ -64,18 +60,17 @@ class AuthInterceptor extends Interceptor {
       try {
         // Attempt to refresh token
         final refreshed = await _refreshToken();
-        
+
         if (refreshed) {
           // Retry original request with new token
           final newToken = await StorageService.getAccessToken();
-          err.requestOptions.headers[ApiConstants.authorization] = 
-              '${ApiConstants.bearer} $newToken';
-          
+          err.requestOptions.headers[ApiConstants.authorization] = '${ApiConstants.bearer} $newToken';
+
           final response = await _dio.fetch(err.requestOptions);
-          
+
           // Retry pending requests
           _retryPendingRequests();
-          
+
           return handler.resolve(response);
         } else {
           // Refresh failed - logout
@@ -98,7 +93,7 @@ class AuthInterceptor extends Interceptor {
   Future<bool> _refreshToken() async {
     try {
       final refreshToken = await StorageService.getRefreshToken();
-      
+
       if (refreshToken == null || refreshToken.isEmpty) {
         AppLogger.warning('No refresh token available');
         return false;
@@ -110,21 +105,15 @@ class AuthInterceptor extends Interceptor {
           baseUrl: _dio.options.baseUrl,
           connectTimeout: _dio.options.connectTimeout,
           receiveTimeout: _dio.options.receiveTimeout,
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
+          headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
         ),
       );
 
-      final response = await refreshDio.post(
-        ApiConstants.refreshToken,
-        data: {'refresh_token': refreshToken},
-      );
+      final response = await refreshDio.post(ApiConstants.refreshToken, data: {'refresh_token': refreshToken});
 
       if (response.statusCode == 200) {
         final data = response.data as Map<String, dynamic>;
-        
+
         // Save new tokens
         await StorageService.saveTokens(
           accessToken: data['access_token'] as String,
@@ -138,13 +127,13 @@ class AuthInterceptor extends Interceptor {
       return false;
     } on DioException catch (e) {
       final statusCode = e.response?.statusCode;
-      
+
       // On 400, 401, 403 - logout
       if (statusCode == 400 || statusCode == 401 || statusCode == 403) {
         AppLogger.warning('Refresh token rejected with status: $statusCode');
         return false;
       }
-      
+
       rethrow;
     }
   }
@@ -152,7 +141,7 @@ class AuthInterceptor extends Interceptor {
   /// Retry all pending requests with new token
   void _retryPendingRequests() async {
     final token = await StorageService.getAccessToken();
-    
+
     for (final request in _pendingRequests) {
       request.headers[ApiConstants.authorization] = '${ApiConstants.bearer} $token';
       try {
@@ -161,31 +150,27 @@ class AuthInterceptor extends Interceptor {
         AppLogger.error('Failed to retry request: ${request.path}', error: e);
       }
     }
-    
+
     _pendingRequests.clear();
   }
 
   /// Handle logout
   void _handleLogout() async {
     AppLogger.info('Logging out due to authentication failure');
-    
+
     // Clear tokens
     await StorageService.clearTokens();
-    
+
     // Call logout callback
     onLogout?.call();
-    
+
     // Clear pending requests
     _pendingRequests.clear();
   }
 
   /// Check if endpoint is public (no auth required)
   bool _isPublicEndpoint(String path) {
-    const publicEndpoints = [
-      ApiConstants.login,
-      ApiConstants.register,
-      ApiConstants.forgotPassword,
-    ];
+    const publicEndpoints = [ApiConstants.login, ApiConstants.register, ApiConstants.forgotPassword];
     return publicEndpoints.any((endpoint) => path.contains(endpoint));
   }
 

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:alter_template_flutter/core/utils/debouncer.dart';
 
 /// Debouncer Test Suite
-/// 
+///
 /// Tests for debouncer and throttler utilities.
 void main() {
   group('Debouncer', () {

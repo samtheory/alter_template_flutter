@@ -3,7 +3,7 @@ import 'package:fpdart/fpdart.dart';
 import '../error/failures.dart';
 
 /// Common type definitions used across the app
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // In a repository
@@ -17,11 +17,11 @@ import '../error/failures.dart';
 ///     }
 ///   }
 /// }
-/// 
+///
 /// // In a use case
 /// class GetUserUseCase {
 ///   final UserRepository _repository;
-///   
+///
 ///   FutureEither<User> call(String id) {
 ///     return _repository.getUser(id);
 ///   }
@@ -50,11 +50,7 @@ typedef AsyncValueCallback<T> = Future<void> Function(T value);
 
 /// Builder types
 typedef ItemBuilder<T> = Widget Function(BuildContext context, T item);
-typedef IndexedItemBuilder<T> = Widget Function(
-  BuildContext context,
-  T item,
-  int index,
-);
+typedef IndexedItemBuilder<T> = Widget Function(BuildContext context, T item, int index);
 
 /// Predicate types
 typedef Predicate<T> = bool Function(T value);

@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:alter_template_flutter/core/utils/validators.dart';
 
 /// Validators Test Suite
-/// 
+///
 /// Tests for form validators to ensure proper validation logic.
-/// 
+///
 /// ## Run tests
 /// ```bash
 /// flutter test test/core/utils/validators_test.dart
@@ -37,10 +37,7 @@ void main() {
       });
 
       test('should return error for short password', () {
-        expect(
-          Validators.password('1234567'),
-          'Password must be at least 8 characters',
-        );
+        expect(Validators.password('1234567'), 'Password must be at least 8 characters');
       });
 
       test('should return null for valid password', () {
@@ -50,24 +47,15 @@ void main() {
 
     group('strongPassword', () {
       test('should return error for password without uppercase', () {
-        expect(
-          Validators.strongPassword('password1!'),
-          'Password must contain an uppercase letter',
-        );
+        expect(Validators.strongPassword('password1!'), 'Password must contain an uppercase letter');
       });
 
       test('should return error for password without number', () {
-        expect(
-          Validators.strongPassword('Password!'),
-          'Password must contain a number',
-        );
+        expect(Validators.strongPassword('Password!'), 'Password must contain a number');
       });
 
       test('should return error for password without special char', () {
-        expect(
-          Validators.strongPassword('Password1'),
-          'Password must contain a special character',
-        );
+        expect(Validators.strongPassword('Password1'), 'Password must contain a special character');
       });
 
       test('should return null for strong password', () {
@@ -81,10 +69,7 @@ void main() {
       });
 
       test('should return error for invalid phone', () {
-        expect(
-          Validators.phone('123'),
-          'Please enter a valid phone number',
-        );
+        expect(Validators.phone('123'), 'Please enter a valid phone number');
       });
 
       test('should return null for valid phone', () {
@@ -153,10 +138,7 @@ void main() {
 
     group('compose', () {
       test('should run validators in order and return first error', () {
-        final validator = Validators.compose([
-          Validators.required,
-          Validators.email,
-        ]);
+        final validator = Validators.compose([Validators.required, Validators.email]);
 
         expect(validator(''), 'This field is required');
         expect(validator('invalid'), 'Please enter a valid email');

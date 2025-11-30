@@ -3,10 +3,10 @@ import 'package:logger/logger.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 /// Application logger
-/// 
+///
 /// A centralized logging service that wraps `logger` and `talker` packages.
 /// Provides consistent logging across the application.
-/// 
+///
 /// ## Usage
 /// ```dart
 /// AppLogger.debug('Debug message');
@@ -39,13 +39,7 @@ class AppLogger {
       level: kDebugMode ? Level.trace : Level.warning,
     );
 
-    _talker = Talker(
-      settings: TalkerSettings(
-        enabled: true,
-        useConsoleLogs: kDebugMode,
-        maxHistoryItems: 1000,
-      ),
-    );
+    _talker = Talker(settings: TalkerSettings(enabled: true, useConsoleLogs: kDebugMode, maxHistoryItems: 1000));
 
     _initialized = true;
   }
@@ -105,9 +99,7 @@ class AppLogger {
   /// Log network request (for Dio interceptor)
   static void logRequest(String method, String url, {dynamic data, Map<String, dynamic>? headers}) {
     if (!_initialized) initialize();
-    _talker.logCustom(
-      TalkerLog('[$method] $url'),
-    );
+    _talker.logCustom(TalkerLog('[$method] $url'));
     if (data != null) {
       _talker.verbose('Request body: $data');
     }
@@ -116,9 +108,7 @@ class AppLogger {
   /// Log network response (for Dio interceptor)
   static void logResponse(int? statusCode, String url, {dynamic data, int? duration}) {
     if (!_initialized) initialize();
-    _talker.logCustom(
-      TalkerLog('[$statusCode] $url ${duration != null ? '(${duration}ms)' : ''}'),
-    );
+    _talker.logCustom(TalkerLog('[$statusCode] $url ${duration != null ? '(${duration}ms)' : ''}'));
   }
 
   /// Log network error (for Dio interceptor)

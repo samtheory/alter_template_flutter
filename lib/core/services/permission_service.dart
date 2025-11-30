@@ -7,18 +7,18 @@ import '../logging/app_logger.dart';
 import 'overlay_service.dart';
 
 /// Permission service for handling app permissions
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // Request single permission
 /// final granted = await PermissionService.requestCamera();
-/// 
+///
 /// // Request multiple permissions
 /// final results = await PermissionService.requestMultiple([
 ///   Permission.camera,
 ///   Permission.photos,
 /// ]);
-/// 
+///
 /// // Check permission status
 /// final status = await PermissionService.checkCamera();
 /// ```
@@ -74,17 +74,11 @@ class PermissionService {
   /// Request location always permission
   static Future<bool> requestLocationAlways() async {
     // First request when in use
-    final whenInUse = await _requestPermission(
-      Permission.locationWhenInUse,
-      'Location',
-    );
+    final whenInUse = await _requestPermission(Permission.locationWhenInUse, 'Location');
     if (!whenInUse) return false;
 
     // Then request always
-    return await _requestPermission(
-      Permission.locationAlways,
-      'Background Location',
-    );
+    return await _requestPermission(Permission.locationAlways, 'Background Location');
   }
 
   /// Check location permission
@@ -151,9 +145,7 @@ class PermissionService {
   // ==================== Multiple Permissions ====================
 
   /// Request multiple permissions
-  static Future<Map<Permission, PermissionStatus>> requestMultiple(
-    List<Permission> permissions,
-  ) async {
+  static Future<Map<Permission, PermissionStatus>> requestMultiple(List<Permission> permissions) async {
     if (kIsWeb) {
       return {for (var p in permissions) p: PermissionStatus.granted};
     }
@@ -161,9 +153,7 @@ class PermissionService {
   }
 
   /// Check multiple permissions
-  static Future<Map<Permission, PermissionStatus>> checkMultiple(
-    List<Permission> permissions,
-  ) async {
+  static Future<Map<Permission, PermissionStatus>> checkMultiple(List<Permission> permissions) async {
     final results = <Permission, PermissionStatus>{};
     for (final permission in permissions) {
       results[permission] = await permission.status;
@@ -174,10 +164,7 @@ class PermissionService {
   // ==================== Helpers ====================
 
   /// Request a single permission with handling
-  static Future<bool> _requestPermission(
-    Permission permission,
-    String permissionName,
-  ) async {
+  static Future<bool> _requestPermission(Permission permission, String permissionName) async {
     // Skip on web
     if (kIsWeb) return true;
 
@@ -192,7 +179,8 @@ class PermissionService {
         // Show dialog to open settings
         final shouldOpenSettings = await OverlayService.showConfirmDialog(
           title: '$permissionName Required',
-          message: '$permissionName permission is required but has been '
+          message:
+              '$permissionName permission is required but has been '
               'permanently denied. Please enable it in settings.',
           confirmText: 'Open Settings',
         );
@@ -213,9 +201,7 @@ class PermissionService {
 
       if (result.isDenied) {
         AppLogger.warning('$permissionName permission denied');
-        OverlayService.showWarning(
-          '$permissionName permission is required for this feature',
-        );
+        OverlayService.showWarning('$permissionName permission is required for this feature');
         return false;
       }
 
@@ -223,7 +209,8 @@ class PermissionService {
         AppLogger.warning('$permissionName permission permanently denied');
         final shouldOpenSettings = await OverlayService.showConfirmDialog(
           title: '$permissionName Required',
-          message: '$permissionName permission is required. '
+          message:
+              '$permissionName permission is required. '
               'Please enable it in settings.',
           confirmText: 'Open Settings',
         );

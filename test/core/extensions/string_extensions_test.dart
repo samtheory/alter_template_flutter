@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:alter_template_flutter/core/extensions/string_extensions.dart';
 
 /// String Extensions Test Suite
-/// 
+///
 /// Tests for string extension methods.
 void main() {
   group('StringExtensions', () {

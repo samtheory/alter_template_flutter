@@ -7,13 +7,13 @@ import 'interceptors/auth_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
 
 /// API Client using Dio
-/// 
+///
 /// Configured with:
 /// - Base URL from environment
 /// - Auth interceptor for token management
 /// - Error interceptor for global error handling
 /// - Pretty logger for debugging
-/// 
+///
 /// ## Usage
 /// ```dart
 /// final dio = ApiClient.instance;
@@ -47,10 +47,7 @@ class ApiClient {
         connectTimeout: Duration(milliseconds: AppConfig.connectTimeout),
         receiveTimeout: Duration(milliseconds: AppConfig.receiveTimeout),
         sendTimeout: Duration(milliseconds: AppConfig.connectTimeout),
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
       ),
     );
 

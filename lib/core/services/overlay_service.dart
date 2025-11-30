@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:toastification/toastification.dart';
 
 /// Overlay service for showing toasts, snackbars, and dialogs from anywhere
-/// 
+///
 /// This service allows showing UI overlays from providers without BuildContext.
-/// 
+///
 /// ## Setup
 /// Add navigatorKey to MaterialApp:
 /// ```dart
@@ -13,27 +13,27 @@ import 'package:toastification/toastification.dart';
 ///   ...
 /// )
 /// ```
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // Show success toast
 /// OverlayService.showSuccess('Operation completed!');
-/// 
+///
 /// // Show error toast
 /// OverlayService.showError('Something went wrong');
-/// 
+///
 /// // Show warning toast
 /// OverlayService.showWarning('Please check your input');
-/// 
+///
 /// // Show info toast
 /// OverlayService.showInfo('New update available');
-/// 
+///
 /// // Show custom dialog
 /// final result = await OverlayService.showConfirmDialog(
 ///   title: 'Confirm',
 ///   message: 'Are you sure?',
 /// );
-/// 
+///
 /// // Show bottom sheet
 /// await OverlayService.showBottomSheet(
 ///   child: MyBottomSheetContent(),
@@ -43,8 +43,7 @@ class OverlayService {
   OverlayService._();
 
   /// Navigator key for accessing context without BuildContext
-  static final GlobalKey<NavigatorState> navigatorKey = 
-      GlobalKey<NavigatorState>();
+  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
   /// Get current context
   static BuildContext? get context => navigatorKey.currentContext;
@@ -163,7 +162,7 @@ class OverlayService {
     Color? backgroundColor,
   }) {
     if (context == null) return;
-    
+
     ScaffoldMessenger.of(context!).showSnackBar(
       SnackBar(
         content: Text(message),
@@ -201,15 +200,10 @@ class OverlayService {
         title: Text(title),
         content: Text(message),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(cancelText),
-          ),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(cancelText)),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style: confirmColor != null
-                ? FilledButton.styleFrom(backgroundColor: confirmColor)
-                : null,
+            style: confirmColor != null ? FilledButton.styleFrom(backgroundColor: confirmColor) : null,
             child: Text(confirmText),
           ),
         ],
@@ -218,11 +212,7 @@ class OverlayService {
   }
 
   /// Show alert dialog
-  static Future<void> showAlert({
-    required String title,
-    required String message,
-    String buttonText = 'OK',
-  }) async {
+  static Future<void> showAlert({required String title, required String message, String buttonText = 'OK'}) async {
     if (context == null) return;
 
     return showDialog<void>(
@@ -230,12 +220,7 @@ class OverlayService {
       builder: (ctx) => AlertDialog(
         title: Text(title),
         content: Text(message),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(buttonText),
-          ),
-        ],
+        actions: [FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(buttonText))],
       ),
     );
   }
@@ -276,9 +261,7 @@ class OverlayService {
       isScrollControlled: isScrollControlled,
       useSafeArea: useSafeArea,
       backgroundColor: backgroundColor,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (_) => child,
     );
   }
@@ -301,9 +284,7 @@ class OverlayService {
       isScrollControlled: isScrollControlled,
       useSafeArea: useSafeArea,
       backgroundColor: backgroundColor,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: builder,
     );
   }
@@ -327,10 +308,7 @@ class OverlayService {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const CircularProgressIndicator(),
-                  if (message != null) ...[
-                    const SizedBox(height: 16),
-                    Text(message),
-                  ],
+                  if (message != null) ...[const SizedBox(height: 16), Text(message)],
                 ],
               ),
             ),

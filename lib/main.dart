@@ -5,7 +5,7 @@ import 'app/app.dart';
 import 'core/core.dart';
 
 /// Application entry point
-/// 
+///
 /// This is the main entry point for the application.
 /// It initializes all required services and providers before running the app.
 void main() async {
@@ -15,12 +15,5 @@ void main() async {
   await AppInitializer.init();
 
   // Run the app with Riverpod provider scope
-  runApp(
-    ProviderScope(
-      observers: [
-        if (Env.isDevelopment) RiverpodLogger(),
-      ],
-      child: const App(),
-    ),
-  );
+  runApp(ProviderScope(observers: [if (Env.isDevelopment) RiverpodLogger()], child: const App()));
 }

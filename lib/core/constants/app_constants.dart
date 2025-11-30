@@ -1,5 +1,5 @@
 /// Application constants
-/// 
+///
 /// Contains all static constants used throughout the application.
 /// These values should never change during runtime.
 class AppConstants {

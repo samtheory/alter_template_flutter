@@ -25,11 +25,7 @@ extension ResponsiveContextExtension on BuildContext {
   bool get isSmallerThanTablet => ResponsiveBreakpoints.of(this).smallerThan(TABLET);
 
   /// Get responsive value based on breakpoint
-  T responsive<T>({
-    required T mobile,
-    T? tablet,
-    T? desktop,
-  }) {
+  T responsive<T>({required T mobile, T? tablet, T? desktop}) {
     if (isDesktop && desktop != null) return desktop;
     if (isTablet && tablet != null) return tablet;
     return mobile;
@@ -97,20 +93,11 @@ extension NavigationContextExtension on BuildContext {
       Navigator.of(this).pushNamed(routeName, arguments: arguments);
 
   /// Push replacement named route
-  Future<T?> pushReplacementNamed<T, TO>(
-    String routeName, {
-    Object? arguments,
-    TO? result,
-  }) =>
-      Navigator.of(this).pushReplacementNamed(
-        routeName,
-        arguments: arguments,
-        result: result,
-      );
+  Future<T?> pushReplacementNamed<T, TO>(String routeName, {Object? arguments, TO? result}) =>
+      Navigator.of(this).pushReplacementNamed(routeName, arguments: arguments, result: result);
 
   /// Pop until route name
-  void popUntil(String routeName) =>
-      Navigator.of(this).popUntil(ModalRoute.withName(routeName));
+  void popUntil(String routeName) => Navigator.of(this).popUntil(ModalRoute.withName(routeName));
 
   /// Check if can pop
   bool get canPop => Navigator.of(this).canPop();
@@ -119,18 +106,8 @@ extension NavigationContextExtension on BuildContext {
 /// Scaffold extensions for BuildContext
 extension ScaffoldContextExtension on BuildContext {
   /// Show snackbar
-  void showSnackBar(
-    String message, {
-    Duration duration = const Duration(seconds: 3),
-    SnackBarAction? action,
-  }) {
-    ScaffoldMessenger.of(this).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: duration,
-        action: action,
-      ),
-    );
+  void showSnackBar(String message, {Duration duration = const Duration(seconds: 3), SnackBarAction? action}) {
+    ScaffoldMessenger.of(this).showSnackBar(SnackBar(content: Text(message), duration: duration, action: action));
   }
 
   /// Hide current snackbar
@@ -143,12 +120,14 @@ extension ScaffoldContextExtension on BuildContext {
     ScaffoldMessenger.of(this).showMaterialBanner(
       MaterialBanner(
         content: content,
-        actions: actions ?? [
-          TextButton(
-            onPressed: () => ScaffoldMessenger.of(this).hideCurrentMaterialBanner(),
-            child: const Text('DISMISS'),
-          ),
-        ],
+        actions:
+            actions ??
+            [
+              TextButton(
+                onPressed: () => ScaffoldMessenger.of(this).hideCurrentMaterialBanner(),
+                child: const Text('DISMISS'),
+              ),
+            ],
       ),
     );
   }

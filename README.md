@@ -5,39 +5,47 @@ A production-ready Flutter template following Domain-Driven Design (DDD) archite
 ## 🚀 Features
 
 ### Architecture
+
 - **DDD (Domain-Driven Design)** - Clean separation of concerns with feature-based structure
 - **Layered Architecture** - Data, Domain, and Presentation layers per feature
 - **Functional Programming** - Either pattern for error handling with `fpdart`
 
 ### State Management & DI
+
 - **Riverpod** - Modern state management with code generation
 - **Injectable** - Dependency injection with GetIt
 
 ### Routing
+
 - **Go Router** - Declarative routing with type-safe navigation
 - **Go Router Builder** - Code generation for routes
 
 ### Networking
+
 - **Dio** - HTTP client with interceptors
 - **Retrofit** - Type-safe API client code generation
 - **Auth Interceptor** - Automatic token management and refresh
 - **Pretty Dio Logger** - Beautiful API logging
 
 ### Local Storage
+
 - **Isar** - Fast NoSQL database
 - **Flutter Secure Storage** - Encrypted storage for tokens
 
 ### UI/UX
+
 - **Flex Color Scheme** - Material 3 theming with light/dark modes
 - **Responsive Framework** - Responsive design utilities
 - **Toastification** - Toast notifications from anywhere
 
 ### Code Generation
+
 - **Freezed** - Immutable data classes
 - **JSON Serializable** - JSON parsing
 - **Flutter Gen Runner** - Asset generation
 
 ### Developer Experience
+
 - **Logger** - Structured logging
 - **Talker** - Advanced logging with UI
 - **Dev Routes** - Developer tools page
@@ -123,24 +131,28 @@ lib/
 ## 🛠️ Getting Started
 
 ### Prerequisites
+
 - Flutter SDK 3.10.0+
 - Dart SDK 3.0.0+
 
 ### Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone <repository-url>
 cd alter_template_flutter
 ```
 
 2. **Install dependencies**
+
 ```bash
 flutter pub get
 ```
 
 3. **Create environment file**
 Create `.env` file in the root:
+
 ```env
 BASE_URL=https://api.example.com
 API_KEY=your-api-key
@@ -148,11 +160,13 @@ ENVIRONMENT=development
 ```
 
 4. **Run code generation**
+
 ```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
 
 5. **Run the app**
+
 ```bash
 flutter run
 ```
@@ -310,16 +324,19 @@ if (ResponsiveUtils.isMobile(context)) {
 ## 🧪 Testing
 
 ### Run all tests
+
 ```bash
 flutter test
 ```
 
 ### Run specific test file
+
 ```bash
 flutter test test/core/utils/validators_test.dart
 ```
 
 ### Run with coverage
+
 ```bash
 flutter test --coverage
 ```
@@ -356,6 +373,7 @@ dart run build_runner watch --delete-conflicting-outputs
 ```
 
 ### Generated Files
+
 - `*.g.dart` - Riverpod providers, JSON serialization, routes
 - `*.freezed.dart` - Freezed data classes
 - `lib/gen/` - Flutter Gen assets

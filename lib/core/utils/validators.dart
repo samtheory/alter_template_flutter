@@ -1,11 +1,11 @@
 /// Validators for form fields and input validation
-/// 
+///
 /// ## Usage
 /// ```dart
 /// TextFormField(
 ///   validator: Validators.email,
 /// )
-/// 
+///
 /// // Or use directly
 /// if (Validators.isValidEmail('test@test.com')) {
 ///   // Valid email
@@ -29,9 +29,7 @@ class Validators {
 
   /// Check if email is valid
   static bool isValidEmail(String email) {
-    final regex = RegExp(
-      r'^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-zA-Z]+',
-    );
+    final regex = RegExp(r'^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-zA-Z]+');
     return regex.hasMatch(email);
   }
 
@@ -150,11 +148,7 @@ class Validators {
   }
 
   /// Length range validator
-  static String? Function(String?) lengthRange(
-    int min,
-    int max, [
-    String? fieldName,
-  ]) {
+  static String? Function(String?) lengthRange(int min, int max, [String? fieldName]) {
     return (String? value) {
       if (value == null || value.isEmpty) {
         return '${fieldName ?? 'This field'} is required';
@@ -191,11 +185,7 @@ class Validators {
   }
 
   /// Range validator
-  static String? Function(String?) range(
-    num min,
-    num max, [
-    String? fieldName,
-  ]) {
+  static String? Function(String?) range(num min, num max, [String? fieldName]) {
     return (String? value) {
       if (value == null || value.isEmpty) {
         return '${fieldName ?? 'This field'} is required';
@@ -249,9 +239,7 @@ class Validators {
   // ==================== Compose ====================
 
   /// Compose multiple validators
-  static String? Function(String?) compose(
-    List<String? Function(String?)> validators,
-  ) {
+  static String? Function(String?) compose(List<String? Function(String?)> validators) {
     return (String? value) {
       for (final validator in validators) {
         final result = validator(value);

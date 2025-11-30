@@ -6,25 +6,25 @@ import 'routes.dart';
 import 'router_notifier.dart';
 
 /// Go Router configuration
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // In your app
 /// MaterialApp.router(
 ///   routerConfig: ref.watch(routerProvider),
 /// )
-/// 
+///
 /// // Navigate
 /// context.go(AppRoutes.home);
 /// context.push(AppRoutes.profile);
-/// 
+///
 /// // Navigate with params
 /// context.goNamed(
 ///   'product',
 ///   pathParameters: {'id': '123'},
 ///   queryParameters: {'tab': 'reviews'},
 /// );
-/// 
+///
 /// // Go back
 /// context.pop();
 /// ```
@@ -63,22 +63,12 @@ class ErrorScreen extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline, size: 64, color: Colors.red),
             const SizedBox(height: 16),
-            Text(
-              'Page not found',
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
+            Text('Page not found', style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 8),
             if (error != null)
-              Text(
-                error.toString(),
-                style: Theme.of(context).textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
+              Text(error.toString(), style: Theme.of(context).textTheme.bodyMedium, textAlign: TextAlign.center),
             const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () => context.go(AppRoutes.home),
-              child: const Text('Go Home'),
-            ),
+            FilledButton(onPressed: () => context.go(AppRoutes.home), child: const Text('Go Home')),
           ],
         ),
       ),

@@ -14,14 +14,8 @@ class HomePage extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Home'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.person_outline),
-            onPressed: () => context.push(AppRoutes.profile),
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push(AppRoutes.settings),
-          ),
+          IconButton(icon: const Icon(Icons.person_outline), onPressed: () => context.push(AppRoutes.profile)),
+          IconButton(icon: const Icon(Icons.settings_outlined), onPressed: () => context.push(AppRoutes.settings)),
         ],
       ),
       body: ListView(
@@ -39,24 +33,15 @@ class HomePage extends ConsumerWidget {
                       CircleAvatar(
                         radius: 24,
                         backgroundColor: Theme.of(context).colorScheme.primary,
-                        child: Icon(
-                          Icons.person,
-                          color: Theme.of(context).colorScheme.onPrimary,
-                        ),
+                        child: Icon(Icons.person, color: Theme.of(context).colorScheme.onPrimary),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              'Welcome back!',
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            Text(
-                              'user@example.com',
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
+                            Text('Welcome back!', style: Theme.of(context).textTheme.titleMedium),
+                            Text('user@example.com', style: Theme.of(context).textTheme.bodySmall),
                           ],
                         ),
                       ),
@@ -69,10 +54,7 @@ class HomePage extends ConsumerWidget {
           const SizedBox(height: 24),
 
           // Quick actions
-          Text(
-            'Quick Actions',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text('Quick Actions', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -83,11 +65,7 @@ class HomePage extends ConsumerWidget {
                 label: 'Dev Tools',
                 onTap: () => context.push(AppRoutes.dev),
               ),
-              _QuickActionChip(
-                icon: Icons.palette,
-                label: 'Theme',
-                onTap: () => context.push(AppRoutes.devTheme),
-              ),
+              _QuickActionChip(icon: Icons.palette, label: 'Theme', onTap: () => context.push(AppRoutes.devTheme)),
               _QuickActionChip(
                 icon: Icons.widgets,
                 label: 'Components',
@@ -98,19 +76,14 @@ class HomePage extends ConsumerWidget {
           const SizedBox(height: 24),
 
           // Features info
-          Text(
-            'Template Features',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text('Template Features', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
           ..._features.map((feature) => _FeatureTile(feature: feature)),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('FAB pressed!')),
-          );
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('FAB pressed!')));
         },
         child: const Icon(Icons.add),
       ),
@@ -123,19 +96,11 @@ class _QuickActionChip extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
-  const _QuickActionChip({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
+  const _QuickActionChip({required this.icon, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return ActionChip(
-      avatar: Icon(icon, size: 18),
-      label: Text(label),
-      onPressed: onTap,
-    );
+    return ActionChip(avatar: Icon(icon, size: 18), label: Text(label), onPressed: onTap);
   }
 }
 
@@ -150,10 +115,7 @@ class _FeatureTile extends StatelessWidget {
       child: ListTile(
         leading: CircleAvatar(
           backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-          child: Icon(
-            feature.icon,
-            color: Theme.of(context).colorScheme.onPrimaryContainer,
-          ),
+          child: Icon(feature.icon, color: Theme.of(context).colorScheme.onPrimaryContainer),
         ),
         title: Text(feature.title),
         subtitle: Text(feature.description),
@@ -169,42 +131,14 @@ class _Feature {
   final String title;
   final String description;
 
-  const _Feature({
-    required this.icon,
-    required this.title,
-    required this.description,
-  });
+  const _Feature({required this.icon, required this.title, required this.description});
 }
 
 const _features = [
-  _Feature(
-    icon: Icons.architecture,
-    title: 'DDD Architecture',
-    description: 'Clean separation of concerns',
-  ),
-  _Feature(
-    icon: Icons.sync_alt,
-    title: 'State Management',
-    description: 'Riverpod with code generation',
-  ),
-  _Feature(
-    icon: Icons.route,
-    title: 'Type-Safe Routing',
-    description: 'Go Router with builder',
-  ),
-  _Feature(
-    icon: Icons.cloud_sync,
-    title: 'API Client',
-    description: 'Dio + Retrofit with interceptors',
-  ),
-  _Feature(
-    icon: Icons.storage,
-    title: 'Local Storage',
-    description: 'Isar database + secure storage',
-  ),
-  _Feature(
-    icon: Icons.palette,
-    title: 'Theming',
-    description: 'Flex Color Scheme',
-  ),
+  _Feature(icon: Icons.architecture, title: 'DDD Architecture', description: 'Clean separation of concerns'),
+  _Feature(icon: Icons.sync_alt, title: 'State Management', description: 'Riverpod with code generation'),
+  _Feature(icon: Icons.route, title: 'Type-Safe Routing', description: 'Go Router with builder'),
+  _Feature(icon: Icons.cloud_sync, title: 'API Client', description: 'Dio + Retrofit with interceptors'),
+  _Feature(icon: Icons.storage, title: 'Local Storage', description: 'Isar database + secure storage'),
+  _Feature(icon: Icons.palette, title: 'Theming', description: 'Flex Color Scheme'),
 ];

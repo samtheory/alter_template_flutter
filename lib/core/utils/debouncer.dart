@@ -1,11 +1,11 @@
 import 'dart:async';
 
 /// Debouncer for preventing rapid successive calls
-/// 
+///
 /// ## Usage
 /// ```dart
 /// final debouncer = Debouncer(milliseconds: 500);
-/// 
+///
 /// // In a search field
 /// TextField(
 ///   onChanged: (value) {
@@ -15,7 +15,7 @@ import 'dart:async';
 ///     });
 ///   },
 /// )
-/// 
+///
 /// // Don't forget to dispose when done
 /// @override
 /// void dispose() {
@@ -51,14 +51,14 @@ class Debouncer {
 }
 
 /// Throttler for limiting execution rate
-/// 
+///
 /// Unlike debouncer, throttler executes immediately and then
 /// ignores subsequent calls for a period.
-/// 
+///
 /// ## Usage
 /// ```dart
 /// final throttler = Throttler(milliseconds: 1000);
-/// 
+///
 /// // In a button
 /// ElevatedButton(
 ///   onPressed: () {

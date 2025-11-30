@@ -3,15 +3,15 @@ import 'package:envied/envied.dart';
 part 'env.g.dart';
 
 /// Environment configuration using envied
-/// 
+///
 /// This class reads environment variables from .env files at compile time.
 /// The values are obfuscated for security.
-/// 
+///
 /// ## Setup
 /// 1. Create `.env` file in the project root
 /// 2. Add your environment variables
 /// 3. Run `dart run build_runner build`
-/// 
+///
 /// ## Example .env file:
 /// ```
 /// BASE_URL=https://api.example.com

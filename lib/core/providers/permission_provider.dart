@@ -4,18 +4,18 @@ import 'package:permission_handler/permission_handler.dart';
 part 'permission_provider.g.dart';
 
 /// Permission provider
-/// 
+///
 /// Provides permission status and request methods.
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // Check camera permission
 /// final cameraStatus = await ref.read(cameraPermissionProvider.future);
-/// 
+///
 /// // Request camera permission
 /// final granted = await ref.read(permissionNotifierProvider.notifier)
 ///     .requestCamera();
-/// 
+///
 /// if (granted) {
 ///   // Permission granted, proceed
 /// }
@@ -63,9 +63,7 @@ class PermissionNotifier extends _$PermissionNotifier {
   }
 
   /// Request multiple permissions
-  Future<Map<Permission, PermissionStatus>> requestMultiple(
-    List<Permission> permissions,
-  ) async {
+  Future<Map<Permission, PermissionStatus>> requestMultiple(List<Permission> permissions) async {
     return await permissions.request();
   }
 }

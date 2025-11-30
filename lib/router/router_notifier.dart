@@ -8,7 +8,7 @@ import 'routes.dart';
 part 'router_notifier.g.dart';
 
 /// Router notifier for handling authentication state changes
-/// 
+///
 /// Refreshes the router when auth state changes and handles redirects.
 @Riverpod(keepAlive: true)
 class AuthNotifier extends _$AuthNotifier implements Listenable {
@@ -36,12 +36,7 @@ class AuthNotifier extends _$AuthNotifier implements Listenable {
   /// Redirect logic for protected routes
   String? redirect(BuildContext context, GoRouterState state) {
     // Routes that don't require authentication
-    const publicRoutes = [
-      AppRoutes.splash,
-      AppRoutes.login,
-      AppRoutes.register,
-      AppRoutes.forgotPassword,
-    ];
+    const publicRoutes = [AppRoutes.splash, AppRoutes.login, AppRoutes.register, AppRoutes.forgotPassword];
 
     // Check if current route is public
     final isPublicRoute = publicRoutes.contains(state.matchedLocation);

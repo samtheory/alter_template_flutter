@@ -9,17 +9,17 @@ import '../constants/storage_keys.dart';
 part 'theme_provider.g.dart';
 
 /// Theme mode provider
-/// 
+///
 /// Manages app theme (light, dark, system).
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // Get current theme mode
 /// final themeMode = ref.watch(themeModeProvider);
-/// 
+///
 /// // Change theme mode
 /// ref.read(themeModeProvider.notifier).setThemeMode(ThemeMode.dark);
-/// 
+///
 /// // Toggle dark mode
 /// ref.read(themeModeProvider.notifier).toggleDarkMode();
 /// ```
@@ -34,10 +34,7 @@ class ThemeModeNotifier extends _$ThemeModeNotifier {
   Future<void> _loadThemeMode() async {
     final saved = await StorageService.read(key: StorageKeys.themeMode);
     if (saved != null) {
-      final mode = ThemeMode.values.firstWhere(
-        (e) => e.name == saved,
-        orElse: () => ThemeMode.system,
-      );
+      final mode = ThemeMode.values.firstWhere((e) => e.name == saved, orElse: () => ThemeMode.system);
       state = mode;
     }
   }
@@ -45,10 +42,7 @@ class ThemeModeNotifier extends _$ThemeModeNotifier {
   /// Set theme mode
   Future<void> setThemeMode(ThemeMode mode) async {
     state = mode;
-    await StorageService.write(
-      key: StorageKeys.themeMode,
-      value: mode.name,
-    );
+    await StorageService.write(key: StorageKeys.themeMode, value: mode.name);
   }
 
   /// Toggle between light and dark mode

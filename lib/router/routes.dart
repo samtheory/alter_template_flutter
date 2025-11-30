@@ -14,7 +14,7 @@ import '../features/dev/presentation/pages/dev_page.dart';
 part 'routes.g.dart';
 
 /// Route paths
-/// 
+///
 /// Use these constants for navigation:
 /// ```dart
 /// context.go(AppRoutes.home);
@@ -41,7 +41,7 @@ abstract class AppRoutes {
 }
 
 /// App routes using go_router_builder
-/// 
+///
 /// Add @TypedGoRoute annotations to generate type-safe routes.
 /// Run `dart run build_runner build` to generate routes.g.dart
 
@@ -144,9 +144,7 @@ class DevThemeRoute extends GoRouteData with $DevThemeRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(
-      body: Center(child: Text('Theme Showcase')),
-    );
+    return const Scaffold(body: Center(child: Text('Theme Showcase')));
   }
 }
 
@@ -155,9 +153,7 @@ class DevComponentsRoute extends GoRouteData with $DevComponentsRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(
-      body: Center(child: Text('Components Showcase')),
-    );
+    return const Scaffold(body: Center(child: Text('Components Showcase')));
   }
 }
 
@@ -166,9 +162,7 @@ class DevNetworkRoute extends GoRouteData with $DevNetworkRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(
-      body: Center(child: Text('Network Test')),
-    );
+    return const Scaffold(body: Center(child: Text('Network Test')));
   }
 }
 
@@ -177,9 +171,7 @@ class DevStorageRoute extends GoRouteData with $DevStorageRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const Scaffold(
-      body: Center(child: Text('Storage Test')),
-    );
+    return const Scaffold(body: Center(child: Text('Storage Test')));
   }
 }
 

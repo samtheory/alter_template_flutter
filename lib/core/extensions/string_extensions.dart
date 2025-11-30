@@ -14,15 +14,12 @@ extension StringExtension on String {
 
   /// Check if string is a valid email
   bool get isValidEmail {
-    return RegExp(
-      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
-    ).hasMatch(this);
+    return RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(this);
   }
 
   /// Check if string is a valid phone number
   bool get isValidPhone {
-    return RegExp(r'^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$')
-        .hasMatch(this);
+    return RegExp(r'^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$').hasMatch(this);
   }
 
   /// Check if string is a valid URL
@@ -60,26 +57,19 @@ extension StringExtension on String {
   /// Convert to snake_case
   String get toSnakeCase {
     if (isEmpty) return this;
-    final result = replaceAllMapped(
-      RegExp(r'[A-Z]'),
-      (match) => '_${match.group(0)!.toLowerCase()}',
-    );
+    final result = replaceAllMapped(RegExp(r'[A-Z]'), (match) => '_${match.group(0)!.toLowerCase()}');
     return result.startsWith('_') ? result.substring(1) : result;
   }
 
   /// Convert to camelCase
   String get toCamelCase {
     final words = split(RegExp(r'[_\s-]'));
-    return words.first.toLowerCase() +
-        words.skip(1).map((word) => word.capitalize).join();
+    return words.first.toLowerCase() + words.skip(1).map((word) => word.capitalize).join();
   }
 
   /// Convert to kebab-case
   String get toKebabCase {
-    return replaceAllMapped(
-      RegExp(r'[A-Z]'),
-      (match) => '-${match.group(0)!.toLowerCase()}',
-    ).replaceFirst('-', '');
+    return replaceAllMapped(RegExp(r'[A-Z]'), (match) => '-${match.group(0)!.toLowerCase()}').replaceFirst('-', '');
   }
 
   /// Reverse string

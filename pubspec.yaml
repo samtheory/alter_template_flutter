@@ -1,6 +1,6 @@
 name: alter_template_flutter
 description: "A comprehensive Flutter DDD template with Riverpod, Go Router, Dio/Retrofit, and more."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0+1
 
 environment:
@@ -14,79 +14,79 @@ dependencies:
   # UI & Design
   # ============================================
   cupertino_icons: ^1.0.8
-  flex_color_scheme: ^8.4.0           # Theming
-  responsive_framework: ^1.5.1        # Responsive design
-  flutter_svg: ^2.1.0                 # SVG support
-  cached_network_image: ^3.4.1        # Image caching
-  shimmer: ^3.0.0                     # Loading shimmer
+  flex_color_scheme: ^8.4.0 # Theming
+  responsive_framework: ^1.5.1 # Responsive design
+  flutter_svg: ^2.1.0 # SVG support
+  cached_network_image: ^3.4.1 # Image caching
+  shimmer: ^3.0.0 # Loading shimmer
 
   # ============================================
   # State Management & DI
   # ============================================
-  flutter_riverpod: ^3.0.3            # State management
-  riverpod_annotation: ^3.0.3         # Riverpod codegen annotations
-  get_it: ^8.0.3                      # Service locator
-  injectable: ^2.7.0                  # DI code generation
+  flutter_riverpod: ^3.0.3 # State management
+  riverpod_annotation: ^3.0.3 # Riverpod codegen annotations
+  get_it: ^8.0.3 # Service locator
+  injectable: ^2.7.0 # DI code generation
 
   # ============================================
   # Routing
   # ============================================
-  go_router: ^17.0.0                  # Routing
+  go_router: ^17.0.0 # Routing
 
   # ============================================
   # Networking
   # ============================================
-  dio: ^5.9.0                         # HTTP client
-  retrofit: ^4.9.1                    # API client generator
-  pretty_dio_logger: ^1.4.0           # API logging
-  connectivity_plus: ^7.0.0           # Connectivity monitoring
-  internet_connection_checker_plus: ^2.9.1  # Internet check
+  dio: ^5.9.0 # HTTP client
+  retrofit: ^4.9.1 # API client generator
+  pretty_dio_logger: ^1.4.0 # API logging
+  connectivity_plus: ^7.0.0 # Connectivity monitoring
+  internet_connection_checker_plus: ^2.9.1 # Internet check
 
   # ============================================
   # Local Storage & Database
   # ============================================
-  hive_ce: ^2.10.1                    # NoSQL database (Community Edition)
-  hive_ce_flutter: ^2.3.1             # Hive Flutter bindings
-  flutter_secure_storage: ^9.2.4      # Secure storage
-  shared_preferences: ^2.5.3          # Simple key-value storage
+  hive_ce: ^2.10.1 # NoSQL database (Community Edition)
+  hive_ce_flutter: ^2.3.1 # Hive Flutter bindings
+  flutter_secure_storage: ^9.2.4 # Secure storage
+  shared_preferences: ^2.5.3 # Simple key-value storage
 
   # ============================================
   # Models & Serialization
   # ============================================
-  freezed_annotation: ^3.0.0          # Immutable models annotations
-  json_annotation: ^4.9.0             # JSON serialization annotations
-  equatable: ^2.0.7                   # Value equality
+  freezed_annotation: ^3.0.0 # Immutable models annotations
+  json_annotation: ^4.9.0 # JSON serialization annotations
+  equatable: ^2.0.7 # Value equality
 
   # ============================================
   # Functional Programming
   # ============================================
-  fpdart: ^1.2.0                      # Functional programming (Either, Option)
+  fpdart: ^1.2.0 # Functional programming (Either, Option)
 
   # ============================================
   # Logging & Debugging
   # ============================================
-  logger: ^2.6.2                      # Beautiful logging
-  talker_flutter: ^5.1.1              # Advanced logging with UI
-  talker_dio_logger: ^5.1.1           # Dio logging integration
+  logger: ^2.6.2 # Beautiful logging
+  talker_flutter: ^5.1.1 # Advanced logging with UI
+  talker_dio_logger: ^5.1.1 # Dio logging integration
 
   # ============================================
   # Permissions
   # ============================================
-  permission_handler: ^12.0.1         # Permission handling
+  permission_handler: ^12.0.1 # Permission handling
 
   # ============================================
   # Utilities
   # ============================================
-  toastification: ^3.0.3              # Toast notifications
-  intl: ^0.20.2                       # Internationalization
-  uuid: ^4.5.1                        # UUID generation
-  collection: ^1.19.1                 # Collection utilities
-  path_provider: ^2.1.5               # Path utilities
-  url_launcher: ^6.3.1                # URL launcher
-  package_info_plus: ^8.3.0           # Package info
-  device_info_plus: ^11.3.4           # Device info
-  envied: ^1.0.0                      # Environment variables
-  
+  toastification: ^3.0.3 # Toast notifications
+  intl: ^0.20.2 # Internationalization
+  uuid: ^4.5.1 # UUID generation
+  collection: ^1.19.1 # Collection utilities
+  path_provider: ^2.1.5 # Path utilities
+  url_launcher: ^6.3.1 # URL launcher
+  package_info_plus: ^8.3.0 # Package info
+  device_info_plus: ^11.3.4 # Device info
+  envied: ^1.0.0 # Environment variables
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -102,20 +102,20 @@ dev_dependencies:
   # Code Generation
   # ============================================
   build_runner: ^2.4.15
-  freezed: ^3.2.3                     # Immutable models generator
-  json_serializable: ^6.9.5           # JSON serialization generator
-  riverpod_generator: ^3.0.3          # Riverpod codegen
-  retrofit_generator: ^10.2.0         # Retrofit codegen
-  go_router_builder: ^4.0.0           # Go router type-safe routes
-  injectable_generator: ^2.9.1        # Injectable codegen
-  hive_ce_generator: ^1.9.0           # Hive codegen
-  flutter_gen_runner: ^5.12.0         # Assets codegen
-  envied_generator: ^1.0.0            # Environment codegen
+  freezed: ^3.2.3 # Immutable models generator
+  json_serializable: ^6.9.5 # JSON serialization generator
+  riverpod_generator: ^3.0.3 # Riverpod codegen
+  retrofit_generator: ^10.2.0 # Retrofit codegen
+  go_router_builder: ^4.0.0 # Go router type-safe routes
+  injectable_generator: ^2.9.1 # Injectable codegen
+  hive_ce_generator: ^1.9.0 # Hive codegen
+  flutter_gen_runner: ^5.12.0 # Assets codegen
+  envied_generator: ^1.0.0 # Environment codegen
 
   # ============================================
   # Testing
   # ============================================
-  mocktail: ^1.0.4                    # Mocking
+  mocktail: ^1.0.4 # Mocking
 
 # flutter_gen configuration
 flutter_gen:
@@ -127,7 +127,7 @@ flutter_gen:
 
 flutter:
   uses-material-design: true
-  
+
   assets:
     - assets/images/
     - assets/icons/

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 /// Application configuration
-/// 
+///
 /// Contains runtime configuration based on the current environment.
 /// This configuration is immutable after app initialization.
 class AppConfig {

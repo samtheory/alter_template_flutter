@@ -6,9 +6,9 @@ import '../logging/app_logger.dart';
 import '../services/storage_service.dart';
 
 /// Database service using Hive CE (Community Edition)
-/// 
+///
 /// Hive is a fast, lightweight NoSQL database for Flutter.
-/// 
+///
 /// ## Setup
 /// 1. Define models with HiveType annotations:
 /// ```dart
@@ -16,44 +16,44 @@ import '../services/storage_service.dart';
 /// class User extends HiveObject {
 ///   @HiveField(0)
 ///   late String id;
-///   
+///
 ///   @HiveField(1)
 ///   late String name;
-///   
+///
 ///   @HiveField(2)
 ///   late String email;
 /// }
 /// ```
-/// 
+///
 /// 2. Generate adapters:
 /// ```bash
 /// dart run build_runner build
 /// ```
-/// 
+///
 /// 3. Register adapters in DatabaseService.init()
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // Open a box
 /// final box = await Hive.openBox<User>('users');
-/// 
+///
 /// // Write data
 /// await box.put('user1', user);
 /// // or
 /// await box.add(user);
-/// 
+///
 /// // Read data
 /// final user = box.get('user1');
 /// final allUsers = box.values.toList();
-/// 
+///
 /// // Query with filtering
 /// final admins = box.values.where((u) => u.role == 'admin').toList();
-/// 
+///
 /// // Watch changes
 /// box.watch().listen((event) {
 ///   // Handle changes
 /// });
-/// 
+///
 /// // Delete data
 /// await box.delete('user1');
 /// await box.clear(); // Clear all
@@ -67,16 +67,16 @@ class DatabaseService {
   static bool get isInitialized => _initialized;
 
   /// Initialize database
-  /// 
+  ///
   /// Add your adapters here:
   /// ```dart
   /// static Future<void> init() async {
   ///   await Hive.initFlutter();
-  ///   
+  ///
   ///   // Register adapters
   ///   Hive.registerAdapter(UserAdapter());
   ///   Hive.registerAdapter(ProductAdapter());
-  ///   
+  ///
   ///   // Open boxes
   ///   await Hive.openBox<User>('users');
   ///   await Hive.openBox<Product>('products');
@@ -110,11 +110,7 @@ class DatabaseService {
       _initialized = true;
       AppLogger.info('Database initialized successfully');
     } catch (e, stackTrace) {
-      AppLogger.error(
-        'Failed to initialize database',
-        error: e,
-        stackTrace: stackTrace,
-      );
+      AppLogger.error('Failed to initialize database', error: e, stackTrace: stackTrace);
       rethrow;
     }
   }
@@ -169,10 +165,10 @@ class DatabaseService {
 }
 
 /// Token storage using secure storage
-/// 
+///
 /// For sensitive data like tokens, use FlutterSecureStorage
 /// instead of Hive for better security.
-/// 
+///
 /// ## Usage
 /// ```dart
 /// // Save tokens after login
@@ -180,10 +176,10 @@ class DatabaseService {
 ///   accessToken: response.accessToken,
 ///   refreshToken: response.refreshToken,
 /// );
-/// 
+///
 /// // Get access token for API calls
 /// final token = await TokenStorage.accessToken;
-/// 
+///
 /// // Clear tokens on logout
 /// await TokenStorage.clear();
 /// ```
@@ -191,14 +187,8 @@ class TokenStorage {
   TokenStorage._();
 
   /// Save tokens
-  static Future<void> saveTokens({
-    required String accessToken,
-    String? refreshToken,
-  }) async {
-    await StorageService.saveTokens(
-      accessToken: accessToken,
-      refreshToken: refreshToken,
-    );
+  static Future<void> saveTokens({required String accessToken, String? refreshToken}) async {
+    await StorageService.saveTokens(accessToken: accessToken, refreshToken: refreshToken);
   }
 
   /// Get access token

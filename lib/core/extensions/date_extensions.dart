@@ -54,17 +54,13 @@ extension DateTimeExtension on DateTime {
   /// Check if date is yesterday
   bool get isYesterday {
     final yesterday = DateTime.now().subtract(const Duration(days: 1));
-    return year == yesterday.year &&
-        month == yesterday.month &&
-        day == yesterday.day;
+    return year == yesterday.year && month == yesterday.month && day == yesterday.day;
   }
 
   /// Check if date is tomorrow
   bool get isTomorrow {
     final tomorrow = DateTime.now().add(const Duration(days: 1));
-    return year == tomorrow.year &&
-        month == tomorrow.month &&
-        day == tomorrow.day;
+    return year == tomorrow.year && month == tomorrow.month && day == tomorrow.day;
   }
 
   /// Check if date is in the past
@@ -78,8 +74,7 @@ extension DateTimeExtension on DateTime {
     final now = DateTime.now();
     final startOfWeek = now.subtract(Duration(days: now.weekday - 1));
     final endOfWeek = startOfWeek.add(const Duration(days: 6));
-    return isAfter(startOfWeek.subtract(const Duration(days: 1))) &&
-        isBefore(endOfWeek.add(const Duration(days: 1)));
+    return isAfter(startOfWeek.subtract(const Duration(days: 1))) && isBefore(endOfWeek.add(const Duration(days: 1)));
   }
 
   /// Check if date is in the same month as now
@@ -103,8 +98,7 @@ extension DateTimeExtension on DateTime {
   DateTime get startOfWeek => subtract(Duration(days: weekday - 1)).startOfDay;
 
   /// Get end of week (Sunday)
-  DateTime get endOfWeek =>
-      add(Duration(days: DateTime.daysPerWeek - weekday)).endOfDay;
+  DateTime get endOfWeek => add(Duration(days: DateTime.daysPerWeek - weekday)).endOfDay;
 
   /// Get start of month
   DateTime get startOfMonth => DateTime(year, month, 1);

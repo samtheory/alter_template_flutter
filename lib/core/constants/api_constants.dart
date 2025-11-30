@@ -1,5 +1,5 @@
 /// API constants
-/// 
+///
 /// Contains all API-related constants including endpoints,
 /// headers, and error codes.
 class ApiConstants {

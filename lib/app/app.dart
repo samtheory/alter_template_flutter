@@ -7,7 +7,7 @@ import '../core/core.dart';
 import '../router/app_router.dart';
 
 /// Main application widget
-/// 
+///
 /// This widget sets up:
 /// - Material 3 theming with FlexColorScheme
 /// - Responsive breakpoints
@@ -27,7 +27,7 @@ class App extends ConsumerWidget {
       child: MaterialApp.router(
         title: AppConstants.appName,
         debugShowCheckedModeBanner: Env.isDevelopment,
-        
+
         // Theme configuration using FlexColorScheme
         theme: lightTheme,
         darkTheme: darkTheme,
@@ -38,10 +38,7 @@ class App extends ConsumerWidget {
 
         // Responsive framework configuration
         builder: (context, child) {
-          return ResponsiveBreakpoints.builder(
-            breakpoints: AppBreakpoints.breakpoints,
-            child: child!,
-          );
+          return ResponsiveBreakpoints.builder(breakpoints: AppBreakpoints.breakpoints, child: child!);
         },
       ),
     );
