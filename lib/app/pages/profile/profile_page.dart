@@ -34,23 +34,16 @@ class ProfilePage extends ConsumerWidget {
                 CircleAvatar(
                   radius: 48,
                   backgroundColor: Theme.of(context).colorScheme.primary,
-                  child: Icon(
-                    Icons.person,
-                    size: 48,
-                    color: Theme.of(context).colorScheme.onPrimary,
-                  ),
+                  child: Icon(Icons.person, size: 48, color: Theme.of(context).colorScheme.onPrimary),
                 ),
                 const SizedBox(height: 16),
-                Text(
-                  'John Doe',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
+                Text('John Doe', style: Theme.of(context).textTheme.headlineSmall),
                 const SizedBox(height: 4),
                 Text(
                   'john.doe@example.com',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ],
             ),
@@ -61,21 +54,9 @@ class ProfilePage extends ConsumerWidget {
           _ProfileSection(
             title: 'Account',
             items: [
-              _ProfileItem(
-                icon: Icons.person_outline,
-                title: 'Personal Information',
-                onTap: () {},
-              ),
-              _ProfileItem(
-                icon: Icons.security_outlined,
-                title: 'Security',
-                onTap: () {},
-              ),
-              _ProfileItem(
-                icon: Icons.notifications_outlined,
-                title: 'Notifications',
-                onTap: () {},
-              ),
+              _ProfileItem(icon: Icons.person_outline, title: 'Personal Information', onTap: () {}),
+              _ProfileItem(icon: Icons.security_outlined, title: 'Security', onTap: () {}),
+              _ProfileItem(icon: Icons.notifications_outlined, title: 'Notifications', onTap: () {}),
             ],
           ),
 
@@ -100,21 +81,9 @@ class ProfilePage extends ConsumerWidget {
           _ProfileSection(
             title: 'Support',
             items: [
-              _ProfileItem(
-                icon: Icons.help_outline,
-                title: 'Help Center',
-                onTap: () {},
-              ),
-              _ProfileItem(
-                icon: Icons.feedback_outlined,
-                title: 'Send Feedback',
-                onTap: () {},
-              ),
-              _ProfileItem(
-                icon: Icons.info_outline,
-                title: 'About',
-                onTap: () {},
-              ),
+              _ProfileItem(icon: Icons.help_outline, title: 'Help Center', onTap: () {}),
+              _ProfileItem(icon: Icons.feedback_outlined, title: 'Send Feedback', onTap: () {}),
+              _ProfileItem(icon: Icons.info_outline, title: 'About', onTap: () {}),
             ],
           ),
 
@@ -129,10 +98,7 @@ class ProfilePage extends ConsumerWidget {
                     title: const Text('Logout'),
                     content: const Text('Are you sure you want to logout?'),
                     actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        child: const Text('Cancel'),
-                      ),
+                      TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
                       FilledButton(
                         onPressed: () {
                           Navigator.pop(ctx);
@@ -156,10 +122,7 @@ class ProfilePage extends ConsumerWidget {
 }
 
 class _ProfileSection extends StatelessWidget {
-  const _ProfileSection({
-    required this.title,
-    required this.items,
-  });
+  const _ProfileSection({required this.title, required this.items});
 
   final String title;
   final List<_ProfileItem> items;
@@ -173,9 +136,7 @@ class _ProfileSection extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Text(
             title,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary),
           ),
         ),
         ...items,
@@ -185,12 +146,7 @@ class _ProfileSection extends StatelessWidget {
 }
 
 class _ProfileItem extends StatelessWidget {
-  const _ProfileItem({
-    required this.icon,
-    required this.title,
-    this.trailing,
-    required this.onTap,
-  });
+  const _ProfileItem({required this.icon, required this.title, this.trailing, required this.onTap});
 
   final IconData icon;
   final String title;

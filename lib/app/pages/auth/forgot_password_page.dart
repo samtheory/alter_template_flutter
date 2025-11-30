@@ -41,9 +41,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       setState(() => _emailSent = true);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to send reset email: $e')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to send reset email: $e')));
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -73,11 +71,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           const SizedBox(height: 24),
 
           // Icon
-          Icon(
-            Icons.lock_reset,
-            size: 80,
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          Icon(Icons.lock_reset, size: 80, color: Theme.of(context).colorScheme.primary),
           const SizedBox(height: 24),
 
           // Description
@@ -107,20 +101,13 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           FilledButton(
             onPressed: _isLoading ? null : _resetPassword,
             child: _isLoading
-                ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
+                ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Text('Send Reset Link'),
           ),
           const SizedBox(height: 16),
 
           // Back to login
-          TextButton(
-            onPressed: () => context.go(AppRoutes.login),
-            child: const Text('Back to Login'),
-          ),
+          TextButton(onPressed: () => context.go(AppRoutes.login), child: const Text('Back to Login')),
         ],
       ),
     );
@@ -133,19 +120,13 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         const SizedBox(height: 48),
 
         // Success icon
-        Icon(
-          Icons.mark_email_read,
-          size: 100,
-          color: Theme.of(context).colorScheme.primary,
-        ),
+        Icon(Icons.mark_email_read, size: 100, color: Theme.of(context).colorScheme.primary),
         const SizedBox(height: 24),
 
         // Title
         Text(
           'Check Your Email',
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
 
@@ -158,10 +139,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         const SizedBox(height: 32),
 
         // Back to login button
-        FilledButton(
-          onPressed: () => context.go(AppRoutes.login),
-          child: const Text('Back to Login'),
-        ),
+        FilledButton(onPressed: () => context.go(AppRoutes.login), child: const Text('Back to Login')),
         const SizedBox(height: 16),
 
         // Resend link

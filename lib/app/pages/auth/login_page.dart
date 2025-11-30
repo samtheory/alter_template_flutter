@@ -51,9 +51,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Login failed: $e')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Login failed: $e')));
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -76,11 +74,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 const SizedBox(height: 48),
 
                 // Logo
-                Icon(
-                  Icons.flutter_dash,
-                  size: 80,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+                Icon(Icons.flutter_dash, size: 80, color: Theme.of(context).colorScheme.primary),
                 const SizedBox(height: 48),
 
                 // Email field
@@ -107,11 +101,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     hintText: 'Enter your password',
                     prefixIcon: const Icon(Icons.lock_outlined),
                     suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                      ),
+                      icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
                       onPressed: () {
                         setState(() => _obscurePassword = !_obscurePassword);
                       },
@@ -136,11 +126,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 FilledButton(
                   onPressed: _isLoading ? null : _login,
                   child: _isLoading
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
+                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
                       : const Text('Login'),
                 ),
                 const SizedBox(height: 16),
@@ -150,10 +136,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Text("Don't have an account?"),
-                    TextButton(
-                      onPressed: () => context.push(AppRoutes.register),
-                      child: const Text('Register'),
-                    ),
+                    TextButton(onPressed: () => context.push(AppRoutes.register), child: const Text('Register')),
                   ],
                 ),
               ],

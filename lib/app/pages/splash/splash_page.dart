@@ -39,17 +39,11 @@ class _SplashPageState extends State<SplashPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // App logo
-            Icon(
-              Icons.flutter_dash,
-              size: 120,
-              color: Theme.of(context).colorScheme.primary,
-            ),
+            Icon(Icons.flutter_dash, size: 120, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 24),
             Text(
               'Flutter Template',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 48),
             const CircularProgressIndicator(),

@@ -21,14 +21,9 @@ class DevNetworkPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'API Testing',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  Text('API Testing', style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Use this page to test API endpoints and network connectivity.',
-                  ),
+                  const Text('Use this page to test API endpoints and network connectivity.'),
                   const SizedBox(height: 16),
                   FilledButton.icon(
                     onPressed: () async {
@@ -51,10 +46,7 @@ class DevNetworkPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Mock API Calls',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  Text('Mock API Calls', style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 16),
                   ListTile(
                     leading: const Icon(Icons.check_circle, color: Colors.green),

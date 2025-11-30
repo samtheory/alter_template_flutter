@@ -44,24 +44,29 @@ class DevComponentsPage extends StatelessWidget {
           const SizedBox(height: 16),
           const TextField(decoration: InputDecoration(labelText: 'Standard Input')),
           const SizedBox(height: 16),
-          const TextField(decoration: InputDecoration(labelText: 'With Helper', helperText: 'Helper text')),
+          const TextField(
+            decoration: InputDecoration(labelText: 'With Helper', helperText: 'Helper text'),
+          ),
           const SizedBox(height: 16),
-          const TextField(decoration: InputDecoration(labelText: 'With Error', errorText: 'Error message')),
+          const TextField(
+            decoration: InputDecoration(labelText: 'With Error', errorText: 'Error message'),
+          ),
           const SizedBox(height: 16),
-          const TextField(decoration: InputDecoration(labelText: 'With Icon', prefixIcon: Icon(Icons.search))),
+          const TextField(
+            decoration: InputDecoration(labelText: 'With Icon', prefixIcon: Icon(Icons.search)),
+          ),
           const SizedBox(height: 32),
 
           // Cards section
           Text('Cards', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 16),
-          const Card(child: ListTile(title: Text('Standard Card'), subtitle: Text('With ListTile'))),
+          const Card(
+            child: ListTile(title: Text('Standard Card'), subtitle: Text('With ListTile')),
+          ),
           const SizedBox(height: 8),
           Card(
             color: Theme.of(context).colorScheme.primaryContainer,
-            child: const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('Colored Card'),
-            ),
+            child: const Padding(padding: EdgeInsets.all(16), child: Text('Colored Card')),
           ),
           const SizedBox(height: 32),
 
